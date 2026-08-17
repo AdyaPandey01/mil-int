@@ -1,0 +1,4 @@
+country: russia
+sources:
+  - url: https://www.themoscowtimes.com/rss/news
+    type: rss

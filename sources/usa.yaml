@@ -1,0 +1,8 @@
+# Two feeds since "usa" is broad — one skews military, one skews
+# economy. AP/Reuters have no public RSS feeds.
+country: usa
+sources:
+  - url: https://www.defensenews.com/arc/outboundfeeds/rss/
+    type: rss
+  - url: https://feeds.content.dowjones.io/public/rss/RSSMarketsMain
+    type: rss

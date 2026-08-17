@@ -24,4 +24,4 @@ def test_classify_article_parses_json_response():
     assert result["significance"] == 5
     fake_client.messages.create.assert_called_once()
     call_kwargs = fake_client.messages.create.call_args.kwargs
-    assert call_kwargs["model"] == "claude-opus-5"
+    assert call_kwargs["model"] == "claude-sonnet-5"

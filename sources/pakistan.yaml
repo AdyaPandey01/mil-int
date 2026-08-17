@@ -1,0 +1,11 @@
+# Native Pakistani outlets (Dawn, The Nation, Tribune, Arab News PK,
+# APP) are all unreachable from this network — they resolve to the
+# same blocked hosting IP. Google News RSS links also fail (they're
+# redirect pages trafilatura can't extract). Using Al Jazeera's global
+# feed as a working fallback; it has solid Pakistan/South Asia
+# coverage but is not Pakistan-exclusive. Swap in a native feed later
+# if network access improves.
+country: pakistan
+sources:
+  - url: https://www.aljazeera.com/xml/rss/all.xml
+    type: rss

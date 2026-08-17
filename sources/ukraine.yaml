@@ -1,0 +1,10 @@
+# Ukraine sources. Both feeds are general Ukraine-news feeds (not
+# pre-split by economy/military) — the pipeline classifies each
+# article's domain via Claude, so broad coverage feeds are preferred
+# over narrow ones.
+country: ukraine
+sources:
+  - url: https://www.kyivpost.com/feed
+    type: rss
+  - url: https://kyivindependent.com/feed/news/
+    type: rss

@@ -1,0 +1,8 @@
+# Al-Monitor and Google News both fail from this environment (WAF
+# block / unextractable redirect pages respectively). Tehran Times'
+# own feed is noisier/less curated than ideal, but it's the one source
+# that's actually technically reachable and extractable.
+country: iran
+sources:
+  - url: https://www.tehrantimes.com/rss
+    type: rss

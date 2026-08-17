@@ -15,7 +15,7 @@ CLASSIFY_SCHEMA = {
 
 def classify_article(client, article_text: str) -> dict:
     response = client.messages.create(
-        model="claude-opus-5",
+        model="claude-sonnet-5",
         max_tokens=1024,
         output_config={
             "effort": "low",

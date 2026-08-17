@@ -6,7 +6,7 @@ def resynthesize_profile(client, country: str, domain: str, prior_text: str | No
     prior_section = prior_text or "(no prior profile — this is the first summary)"
 
     response = client.messages.create(
-        model="claude-opus-5",
+        model="claude-sonnet-5",
         max_tokens=2048,
         messages=[
             {

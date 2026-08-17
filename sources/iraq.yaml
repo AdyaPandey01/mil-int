@@ -1,0 +1,4 @@
+country: iraq
+sources:
+  - url: https://www.iraqinews.com/feed/
+    type: rss

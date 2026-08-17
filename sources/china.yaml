@@ -1,0 +1,4 @@
+country: china
+sources:
+  - url: http://www.scmp.com/rss/4/feed/
+    type: rss

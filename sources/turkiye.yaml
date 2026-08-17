@@ -1,0 +1,4 @@
+country: turkiye
+sources:
+  - url: https://www.dailysabah.com/rssFeed/10007
+    type: rss
