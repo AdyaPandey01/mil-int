@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Test News</title>
+    <item>
+      <title>Economy grows 2 percent</title>
+      <link>https://example.com/article-1</link>
+      <pubDate>Thu, 13 Aug 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Military exercise announced</title>
+      <link>https://example.com/article-2</link>
+      <pubDate>Thu, 13 Aug 2026 01:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
