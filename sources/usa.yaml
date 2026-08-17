@@ -6,3 +6,7 @@ sources:
     type: rss
   - url: https://feeds.content.dowjones.io/public/rss/RSSMarketsMain
     type: rss
+  # type: reddit -> "url" holds a subreddit name. Requires
+  # REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET in .env.
+  - url: politics
+    type: reddit

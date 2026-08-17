@@ -6,3 +6,7 @@ country: iran
 sources:
   - url: https://www.tehrantimes.com/rss
     type: rss
+  # type: reddit -> "url" holds a subreddit name. Requires
+  # REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET in .env.
+  - url: iran
+    type: reddit

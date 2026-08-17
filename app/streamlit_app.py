@@ -6,7 +6,7 @@ import streamlit as st
 from pipeline import db
 
 DB_PATH = os.environ.get("MIL_INT_DB_PATH", "data/mil_int.db")
-DOMAINS = ["economy", "military", "intelligence"]
+DOMAINS = ["economy", "military", "intelligence", "sentiment"]
 
 st.set_page_config(page_title="Country Intelligence Dashboard", layout="wide")
 

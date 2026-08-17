@@ -2,3 +2,7 @@ country: china
 sources:
   - url: http://www.scmp.com/rss/4/feed/
     type: rss
+  # type: reddit -> "url" holds a subreddit name. Requires
+  # REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET in .env.
+  - url: China
+    type: reddit

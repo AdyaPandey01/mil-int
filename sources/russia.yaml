@@ -2,3 +2,7 @@ country: russia
 sources:
   - url: https://www.themoscowtimes.com/rss/news
     type: rss
+  # type: reddit -> "url" holds a subreddit name. Requires
+  # REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET in .env.
+  - url: russia
+    type: reddit

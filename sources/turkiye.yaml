@@ -2,3 +2,7 @@ country: turkiye
 sources:
   - url: https://www.dailysabah.com/rssFeed/10007
     type: rss
+  # type: reddit -> "url" holds a subreddit name. Requires
+  # REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET in .env.
+  - url: Turkey
+    type: reddit

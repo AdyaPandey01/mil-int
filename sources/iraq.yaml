@@ -2,3 +2,7 @@ country: iraq
 sources:
   - url: https://www.iraqinews.com/feed/
     type: rss
+  # type: reddit -> "url" holds a subreddit name. Requires
+  # REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET in .env.
+  - url: iraq
+    type: reddit

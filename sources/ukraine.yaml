@@ -8,3 +8,8 @@ sources:
     type: rss
   - url: https://kyivindependent.com/feed/news/
     type: rss
+  # type: reddit -> "url" holds a subreddit name, not a URL. Requires
+  # REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET in .env. Classified as
+  # domain=sentiment (public mood), not economy/military/intelligence.
+  - url: ukraine
+    type: reddit

@@ -1,8 +1,9 @@
 # Country Intelligence Dashboard
 
-Scrapes per-country news, classifies articles into economy/military/intelligence
-domains via Claude, and maintains a running profile per domain, viewed through
-a local Streamlit dashboard.
+Scrapes per-country news (and, optionally, Reddit discussion), classifies
+content into economy/military/intelligence/sentiment domains via Claude, and
+maintains a running profile per domain, viewed through a local Streamlit
+dashboard.
 
 ## Setup
 
@@ -21,14 +22,30 @@ a local Streamlit dashboard.
    ```
 
    Then edit `.env` and set `ANTHROPIC_API_KEY`. The pipeline scripts load
-   this via `python-dotenv` — no manual `set` needed once `.env` exists and
-   the scripts call `load_dotenv()` (add `from dotenv import load_dotenv;
-   load_dotenv()` at the top of `run_pipeline.py` / `run_resynthesize.py` /
-   `streamlit_app.py` if you haven't already wired it into your shell).
+   this automatically via `python-dotenv`'s `load_dotenv()` — no manual
+   `set` needed once `.env` exists.
 
 3. Copy `sources/example_country.yaml` to `sources/<your-country>.yaml` and
    replace the placeholder URLs with real RSS feeds (and, optionally,
    individual article URLs as `type: html`).
+
+4. (Optional) To track public sentiment via Reddit, add a `type: reddit`
+   entry to a country's source file where `url` is a subreddit name, e.g.:
+
+   ```yaml
+   sources:
+     - url: ukraine
+       type: reddit
+   ```
+
+   This requires a free Reddit "script" app: go to
+   `https://www.reddit.com/prefs/apps` → "create app" → select "script",
+   then set `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` in `.env` from the
+   values it gives you. Reddit-sourced content is always classified as
+   `domain=sentiment` (public mood/themes from a subreddit's hot posts + top
+   comments), separate from the economy/military/intelligence domains used
+   for news sources. If the credentials aren't set, `reddit` sources are
+   skipped with a warning rather than failing the run.
 
 ## Running the pipeline manually
 

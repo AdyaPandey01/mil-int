@@ -9,3 +9,7 @@ country: pakistan
 sources:
   - url: https://www.aljazeera.com/xml/rss/all.xml
     type: rss
+  # type: reddit -> "url" holds a subreddit name. Requires
+  # REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET in .env.
+  - url: pakistan
+    type: reddit
