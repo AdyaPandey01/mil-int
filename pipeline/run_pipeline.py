@@ -5,8 +5,11 @@ import os
 import time
 
 from anthropic import Anthropic, APIStatusError
+from dotenv import load_dotenv
 
 from pipeline import classify, db, fetch, sources
+
+load_dotenv()
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

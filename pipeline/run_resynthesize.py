@@ -3,8 +3,11 @@ import datetime
 import os
 
 from anthropic import Anthropic
+from dotenv import load_dotenv
 
 from pipeline import db, resynthesize
+
+load_dotenv()
 
 DB_PATH = os.environ.get("MIL_INT_DB_PATH", "data/mil_int.db")
 
