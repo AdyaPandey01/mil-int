@@ -1,0 +1,11 @@
+# Copy this file to sources/<country>.yaml and replace with real feed URLs.
+# type: rss  -> a standard RSS/Atom feed, polled for new items each run.
+# type: html -> a single article page, fetched and extracted once (dedup by URL).
+country: example_country
+sources:
+  - url: https://example.com/rss/economy.xml
+    type: rss
+  - url: https://example.com/rss/military.xml
+    type: rss
+  - url: https://example.com/news/latest-briefing
+    type: html
