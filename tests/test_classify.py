@@ -1,0 +1,27 @@
+import json
+from unittest.mock import MagicMock
+
+from pipeline import classify
+
+
+def test_classify_article_parses_json_response():
+    fake_client = MagicMock()
+    text_block = MagicMock()
+    text_block.type = "text"
+    text_block.text = json.dumps({
+        "domain": "economy",
+        "summary": "GDP grew 2% this quarter.",
+        "entities": ["Ministry of Finance"],
+        "significance": 5,
+    })
+    fake_response = MagicMock()
+    fake_response.content = [text_block]
+    fake_client.messages.create.return_value = fake_response
+
+    result = classify.classify_article(fake_client, "Some article text about GDP growth.")
+
+    assert result["domain"] == "economy"
+    assert result["significance"] == 5
+    fake_client.messages.create.assert_called_once()
+    call_kwargs = fake_client.messages.create.call_args.kwargs
+    assert call_kwargs["model"] == "claude-opus-5"
