@@ -1,4 +1,13 @@
 import os
+import sys
+from pathlib import Path
+
+# Ensure the repo root (parent of this app/ dir, where the `pipeline`
+# package lives) is importable regardless of how this script is invoked.
+# `streamlit run app/streamlit_app.py` only puts app/ on sys.path, which
+# breaks `from pipeline import db` — notably on Streamlit Community Cloud,
+# which always runs the script this way (not via `python -m streamlit`).
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pandas as pd
 import streamlit as st
