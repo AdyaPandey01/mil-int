@@ -81,5 +81,44 @@ values above.
 ## Running tests
 
 ```
-pytest
+python -m pytest
 ```
+
+(Not bare `pytest` — that doesn't add the project root to `sys.path` on
+Windows, so it can't find the `pipeline` package.)
+
+## Deploying the dashboard online (optional)
+
+This is a deliberate departure from the project's original "local-only, no
+hosting" scope — do this only if you actually want the Overview/Timeline/
+Sources/Trends dashboard reachable from a URL instead of just `localhost`.
+
+**Important:** the hosted app is read-only (it only queries the committed
+SQLite snapshot — no Anthropic/Reddit API calls at runtime, so no secrets
+are needed on the host) and, on Streamlit Community Cloud's free tier,
+**public to anyone with the link** — there is no login screen. Don't deploy
+this way if you don't want the country profiles visible to strangers.
+
+Data freshness works by snapshot, not live sync: the pipeline still only
+writes to your local `data/mil_int.db`. To update the hosted version after
+a local refresh:
+
+```
+git add data/mil_int.db
+git commit -m "data: refresh snapshot"
+git push
+```
+
+Streamlit Community Cloud auto-redeploys on every push to the connected
+branch — no manual "redeploy" click needed. Note this means the DB file's
+full binary content goes into git history on every refresh; fine for a
+personal project, but the repo will grow over time.
+
+One-time setup:
+
+1. Create a GitHub repository (via github.com → New repository) and push
+   this project to it.
+2. Go to `https://share.streamlit.io`, sign in with GitHub, click
+   "New app", and point it at your repo/branch with main file path
+   `app/streamlit_app.py`.
+3. Deploy. No secrets/environment variables need to be configured.

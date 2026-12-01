@@ -1,5 +1,8 @@
 .env
-data/
+# data/ is ignored except the DB snapshot, which is committed
+# deliberately so the hosted (read-only) dashboard has data to show.
+data/*
+!data/mil_int.db
 __pycache__/
 *.pyc
 .venv/
